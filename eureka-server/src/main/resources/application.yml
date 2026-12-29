@@ -1,0 +1,45 @@
+server:
+  port: 8761  # Eureka Server-in default portu
+
+spring:
+  application:
+    name: eureka-server
+
+# Eureka Server konfiqurasiyası
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  
+  client:
+    # Bu Eureka Server özü olduğu üçün özünü registry-də qeyd etməməlidir
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  
+  server:
+    # Servislər qeydiyyatdan çıxarkən gözləmə müddəti
+    eviction-interval-timer-in-ms: 10000
+    # Self-preservation mode (production-da true olmalıdır)
+    enable-self-preservation: false
+    # Renewal threshold (neçə servis heartbeat göndərmədiyi halda self-preservation aktivləşir)
+    renewal-percent-threshold: 0.85
+
+# Actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
