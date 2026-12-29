@@ -52,7 +52,11 @@ public class SecurityConfig {
                                 "/api/v1/auth/**",
                                 "/actuator/**",
                                 "/swagger-ui/**",
-                                "/v3/api-docs/**"
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**",
+                                "/v3/api-docs",
+                                "/swagger-resources/**",
+                                "/webjars/**"
                         ).permitAll()
                         // Authenticated endpoints
                         .anyRequest().authenticated()
