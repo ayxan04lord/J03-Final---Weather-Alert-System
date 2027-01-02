@@ -38,7 +38,7 @@ eureka:
 weather:
   api:
     base-url: https://api.openweathermap.org/data/2.5
-    api-key: ${OPENWEATHER_API_KEY:your_api_key_here}
+    api-key: ${OPENWEATHER_API_KEY}
     units: metric
     lang: az
     connect-timeout-ms: 3000

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌦️ Weather App - Hava Proqnozu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-cloud-sun"></i>
+                <span>Weather<strong>App</strong></span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-page="home">Ana Səhifə</a>
+                <a href="#weather" class="nav-link" data-page="weather">Hava</a>
+                <a href="#cities" class="nav-link" data-page="cities">Şəhərlərim</a>
+                <a href="#alerts" class="nav-link" data-page="alerts">Xəbərdarlıqlar</a>
+                <a href="#about" class="nav-link" data-page="about">Haqqımızda</a>
+            </div>
+            <div class="nav-actions">
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" id="showLoginBtn">Daxil Ol</button>
+                    <button class="btn btn-primary" id="showRegisterBtn">Qeydiyyat</button>
+                </div>
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <button class="profile-btn" id="profileBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="profileUsername"></span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#profile" class="dropdown-item" id="myProfileBtn">
+                            <i class="fas fa-user"></i>
+                            Profilim
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i>
+                            Tənzimləmələr
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#logout" class="dropdown-item" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Çıxış
+                        </a>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-wrapper">
+        
+        <!-- Home Page (Landing) -->
+        <section id="homePage" class="page active">
+            <!-- Hero Slider -->
+            <div class="hero-slider">
+                <div class="slider-container">
+                    <div class="slide active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="container">
+                            <div class="slide-content">
+                                <h1 class="hero-title">Dünyanın İstənilən Nöqtəsində <span class="gradient-text">Hava Proqnozu</span></h1>
+                                <p class="hero-subtitle">Real-time hava məlumatları, şəxsi xəbərdarlıqlar və daha çoxu</p>
+                                <div class="hero-buttons">
+                                    <button class="btn btn-large btn-white" onclick="scrollToWeather()">
+                                        <i class="fas fa-search"></i> İndi Yoxla
+                                    </button>
+                                    <button class="btn btn-large btn-outline-white" onclick="showPage('about')">
+                                        <i class="fas fa-info-circle"></i> Ətraflı
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <i class="fas fa-cloud-sun-rain hero-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="container">
+                            <div class="slide-content">
+                                <h1 class="hero-title">Şəxsi <span class="gradient-text">Hava Xəbərdarlıqları</span></h1>
+                                <p class="hero-subtitle">Temperatura, rütubət və külək sürəti üçün xüsusi xəbərdarlıqlar yaradın</p>
+                                <div class="hero-buttons">
+                                    <button class="btn btn-large btn-white" onclick="showPage('alerts')">
+                                        <i class="fas fa-bell"></i> Xəbərdarlıq Yarat
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <i class="fas fa-bell hero-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="container">
+                            <div class="slide-content">
+                                <h1 class="hero-title">Sevimli <span class="gradient-text">Şəhərlərinizi</span> Saxlayın</h1>
+                                <p class="hero-subtitle">Tez-tez baxdığınız şəhərləri saxlayın və sürətli girişdən istifadə edin</p>
+                                <div class="hero-buttons">
+                                    <button class="btn btn-large btn-white" onclick="showPage('cities')">
+                                        <i class="fas fa-city"></i> Şəhərlərə Bax
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <i class="fas fa-city hero-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn prev" onclick="changeSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn next" onclick="changeSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slider-dots"></div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Niyə Weather App?</h2>
+                        <p class="section-subtitle">Ən yaxşı xüsusiyyətlər sizin üçün</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Real-time Data</h3>
+                            <p>OpenWeatherMap API ilə dəqiq və canlı hava məlumatları</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Smart Cache</h3>
+                            <p>Redis cache ilə sürətli məlumat əldə edin</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h3>Custom Alerts</h3>
+                            <p>Şəxsi xəbərdarlıq qaydaları yaradın</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Responsive</h3>
+                            <p>Bütün cihazlarda mükəmməl işləyir</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3>Secure</h3>
+                            <p>JWT authentication ilə təhlükəsiz</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Analytics</h3>
+                            <p>Hava tarixçəsi və statistika</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="about-section" id="about">
+                <div class="container">
+                    <div class="about-content">
+                        <div class="about-text">
+                            <span class="about-label">Haqqımızda</span>
+                            <h2 class="about-title">Modern Mikroservis Arxitekturası</h2>
+                            <p class="about-description">
+                                Weather App, Java Spring Boot və Cloud-Native texnologiyaları ilə qurulmuş 
+                                enterprise səviyyəli hava proqnozu platformasıdır. Mikroservis arxitekturası, 
+                                distributed caching, message queue və real-time event streaming texnologiyalarından 
+                                istifadə edərək yüksək performans və etibarlılıq təmin edir.
+                            </p>
+                            <div class="tech-stack">
+                                <div class="tech-item">
+                                    <i class="fab fa-java"></i>
+                                    <span>Java 21</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>Spring Boot</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>PostgreSQL</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-server"></i>
+                                    <span>Redis</span>
+                                </div>
+                                <div class="tech-item">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <span>Microservices</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="scrollToWeather()">
+                                <i class="fas fa-rocket"></i> Başla
+                            </button>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">6</div>
+                                <div class="stat-label">Mikroservis</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">99.9%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">1000+</div>
+                                <div class="stat-label">İstifadəçi</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Şəhər</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <div class="cta-content">
+                        <h2 class="cta-title">Hava Proqnozuna İndi Başlayın</h2>
+                        <p class="cta-subtitle">Qeydiyyatdan keçin və bütün xüsusiyyətlərdən istifadə edin</p>
+                        <button class="btn btn-large btn-white" id="ctaRegisterBtn">
+                            <i class="fas fa-user-plus"></i> Qeydiyyat
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Weather Page -->
+        <section id="weatherPage" class="page">
+            <div class="container page-container">
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <i class="fas fa-cloud-sun"></i>
+                        Hava Proqnozu
+                    </h1>
+                    <p class="page-subtitle">İstənilən şəhərin hava məlumatını yoxlayın</p>
+                </div>
+
+                <!-- Search Section -->
+                <div class="search-card">
+                    <div class="search-box-wrapper">
+                        <input type="text" id="citySearch" class="search-input" placeholder="Şəhər adını daxil edin (məs: Baku, London...)">
+                        <button id="searchBtn" class="btn btn-search">
+                            <i class="fas fa-plus"></i> Əlavə et
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Weather Display -->
+                <div id="weatherDisplay" style="display: none;"></div>
+
+                <!-- 5-gunluk proqnoz -->
+                <div class="forecast-section" id="forecastSection" style="display: none;">
+                    <div class="page-header">
+                        <h2 class="page-title">
+                            <i class="fas fa-calendar-week"></i>
+                            Həftəlik proqnoz
+                        </h2>
+                        <p class="page-subtitle">OpenWeatherMap 5 günlük məlumatı əsasında</p>
+                    </div>
+                    <div id="forecastDays" class="forecast-grid"></div>
+                </div>
+
+                <!-- DB History (weather_snapshots) -->
+                <div class="history-section" id="weatherHistorySection" style="display: none;">
+                    <div class="page-header">
+                        <h2 class="page-title">
+                            <i class="fas fa-database"></i>
+                            Bazada saxlanan məlumatlar
+                        </h2>
+                        <p class="page-subtitle">PostgreSQL `weather_snapshots` cədvəlindən</p>
+                    </div>
+                    <div id="weatherHistoryList" class="history-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cities Page -->
+        <section id="citiesPage" class="page">
+            <div class="container page-container">
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <i class="fas fa-city"></i>
+                        Saxlanılmış Şəhərlər
+                    </h1>
+                    <p class="page-subtitle">Tez-tez istifadə etdiyiniz şəhərlər</p>
+                </div>
+                <div id="citiesList" class="cities-grid">
+                    <p class="empty-state">Hələ şəhər əlavə edilməyib</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerts Page -->
+        <section id="alertsPage" class="page">
+            <div class="container page-container">
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <i class="fas fa-bell"></i>
+                        Xəbərdarlıqlar
+                    </h1>
+                    <p class="page-subtitle">Şəxsi qaydalarınız scheduler tərəfindən hər 5 dəqiqədə yoxlanılır</p>
+                </div>
+
+                <!-- Qaydalar paneli -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-list-check"></i> İzləmə qaydaları</h2>
+                        <button id="showAlertModal" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Yeni Qayda
+                        </button>
+                    </div>
+                    <div id="alertsList" class="rules-grid">
+                        <p class="empty-state">Hələ xəbərdarlıq qaydası yoxdur — “Yeni Qayda” ilə ilk qaydanı yaradın</p>
+                    </div>
+                </div>
+
+                <!-- Tetiklenenler paneli -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-bolt"></i> Tetiklənmiş xəbərdarlıqlar</h2>
+                        <span class="panel-note"><i class="fas fa-clock"></i> axın: Alert → RabbitMQ → Notification → Kafka</span>
+                    </div>
+                    <div id="logsList" class="logs-list">
+                        <p class="empty-state">Hələ tetiklənmiş xəbərdarlıq yoxdur — şərt ödənəndiyi gün burada görünəcək</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="aboutPage" class="page">
+            <div class="container page-container">
+
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <i class="fas fa-circle-info"></i>
+                        Haqqımızda
+                    </h1>
+                    <p class="page-subtitle">Layihə, arxitektura və məlumat axını haqqında hər şey</p>
+                </div>
+
+                <!-- Layihə haqqında -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-rocket"></i> Layihə haqqında</h2>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-block">
+                            <h3>Nədir?</h3>
+                            <p>
+                                Weather App — Java 21 və Spring Boot 3 üzərində qurulmuş,
+                                mikroservis arxitekturası ilə işləyən hava proqnozu və şəxsi
+                                xəbərdarlıq platformasıdır. İstifadəçi şəhər axtarır, real-time
+                                hava məlumatı OpenWeatherMap API-dən gəlir, Redis-də cache-lənir
+                                və PostgreSQL-də kalıcı saxlanılır.
+                            </p>
+                        </div>
+                        <div class="about-block">
+                            <h3>Kim üçün?</h3>
+                            <p>
+                                Java kursunun final layihəsi olaraq hazırlandı — məqsədi tək
+                                CRUD yox, real mikroservis həyat dövrünü göstərməkdir:
+                                service discovery, API gateway, JWT autentifikasiya,
+                                message queue və event streaming bir arada işləyir.
+                            </p>
+                        </div>
+                        <div class="about-block">
+                            <h3>Nə edir?</h3>
+                            <p>
+                                Saxlanmış şəhərlərin həvəsində qalın, hər şəhər üçün şəxsi
+                                qaydalar yaradın (temperatur, rütubət, külək, yağış).
+                                Scheduler hər 5 dəqiqədə qaydaları yoxlayır və şərt ödənəndə
+                                bildiriş axını işə düşür.
+                            </p>
+                        </div>
+                        <div class="about-block">
+                            <h3>Kim hazırladı?</h3>
+                            <p>
+                                <strong>Ayxan Mustafayev</strong> — Java Backend Developer.
+                                Frontend hissə vanilla HTML/CSS/JS ilə, backend isə Spring
+                                Cloud stack ilə yazılıb.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arxitektura -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-sitemap"></i> Mikroservis arxitekturası</h2>
+                        <span class="panel-note"><i class="fas fa-layer-group"></i> 6 servis · 7 infrastruktur konteyneri</span>
+                    </div>
+                    <div class="arch-flow">
+                        <div class="arch-node gateway">
+                            <i class="fas fa-door-open"></i>
+                            <strong>API Gateway</strong>
+                            <span>:8080 — vahid giriş, routing</span>
+                        </div>
+                        <div class="arch-link"><i class="fas fa-arrow-right"></i></div>
+                        <div class="arch-node eureka">
+                            <i class="fas fa-satellite-dish"></i>
+                            <strong>Eureka</strong>
+                            <span>:8761 — service discovery</span>
+                        </div>
+                        <div class="arch-link"><i class="fas fa-arrow-right"></i></div>
+                        <div class="arch-node services">
+                            <i class="fas fa-cubes"></i>
+                            <strong>3 domen servisi</strong>
+                            <span>User :8081 · Weather :8082 · Alert :8083</span>
+                        </div>
+                        <div class="arch-link"><i class="fas fa-arrow-right"></i></div>
+                        <div class="arch-node notify">
+                            <i class="fas fa-envelope-circle-check"></i>
+                            <strong>Notification</strong>
+                            <span>:8084 — bildirişlər</span>
+                        </div>
+                    </div>
+                    <div class="infra-chips">
+                        <span class="chip"><i class="fas fa-database"></i> PostgreSQL ×3 (user / weather / alert)</span>
+                        <span class="chip"><i class="fas fa-bolt"></i> Redis cache</span>
+                        <span class="chip"><i class="fas fa-envelope"></i> RabbitMQ</span>
+                        <span class="chip"><i class="fas fa-stream"></i> Apache Kafka + Zookeeper</span>
+                        <span class="chip"><i class="fas fa-cloud-sun"></i> OpenWeatherMap API</span>
+                    </div>
+                </div>
+
+                <!-- Məlumat axınları -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-diagram-project"></i> Məlumat axınları</h2>
+                    </div>
+                    <div class="flow-cols">
+                        <div class="flow-card">
+                            <h3><i class="fas fa-magnifying-glass"></i> Hava sorğusu</h3>
+                            <ol class="flow-steps">
+                                <li>Axtarış Weather Service-ə çatır</li>
+                                <li>Redis cache yoxlanılır — HIT sorğu dərhal qayıdır</li>
+                                <li>MISS olsa OpenWeatherMap API çağırılır</li>
+                                <li>Nəticə cache-ə yazılır (TTL ~15 dəq)</li>
+                                <li>Snapshot <code>weather_snapshots</code> cədvəlinə, şəhər <code>saved_cities</code>-ə düşür</li>
+                            </ol>
+                        </div>
+                        <div class="flow-card">
+                            <h3><i class="fas fa-bell"></i> Xəbərdarlıq axını</h3>
+                            <ol class="flow-steps">
+                                <li>Scheduler hər 5 dəqiqə aktiv qaydaları oxuyur</li>
+                                <li>Hər qayda üçün cari hava yoxlanılır</li>
+                                <li>Şərt ödənəndə Alert Log yazılır</li>
+                                <li>Mesaj RabbitMQ növbəsinə düşür</li>
+                                <li>Notification Service işləyib Kafka topic-inə event yazır</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İstifadə olunan texnologiyalar -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-microchip"></i> Texnologiya steki</h2>
+                    </div>
+                    <div class="stack-table">
+                        <div class="stack-row"><span>Java 21 · Spring Boot 3 · Spring Cloud</span><span>Çərçivə və mikroservis stack</span></div>
+                        <div class="stack-row"><span>Spring Security + JWT</span><span>Stateless autentifikasiya</span></div>
+                        <div class="stack-row"><span>Spring Data JPA · Hibernate</span><span>Persistensiya</span></div>
+                        <div class="stack-row"><span>PostgreSQL 16 ×3</span><span>Hər servisə öz bazası</span></div>
+                        <div class="stack-row"><span>Redis 7</span><span>Paylanmış cache</span></div>
+                        <div class="stack-row"><span>RabbitMQ 3.13 · Kafka 7.6</span><span>Növbə və event streaming</span></div>
+                        <div class="stack-row"><span>Swagger / SpringDoc · Actuator</span><span>Sənədləşdirmə və monitorinq</span></div>
+                        <div class="stack-row"><span>Docker Compose</span><span>Yerli infrastruktur</span></div>
+                    </div>
+                </div>
+
+                <!-- Faydalı linklər -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-link"></i> Faydalı linklər</h2>
+                    </div>
+                    <div class="about-links">
+                        <a href="http://localhost:8761" target="_blank"><i class="fas fa-satellite-dish"></i> Eureka Dashboard</a>
+                        <a href="http://localhost:15672" target="_blank"><i class="fas fa-envelope"></i> RabbitMQ UI</a>
+                        <a href="http://localhost:8081/swagger-ui.html" target="_blank"><i class="fas fa-book"></i> User Swagger</a>
+                        <a href="http://localhost:8082/swagger-ui.html" target="_blank"><i class="fas fa-book"></i> Weather Swagger</a>
+                        <a href="http://localhost:8083/swagger-ui.html" target="_blank"><i class="fas fa-book"></i> Alert Swagger</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profilePage" class="page">
+            <div class="container page-container">
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <i class="fas fa-user"></i>
+                        Mənim Profilim
+                    </h1>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h2 id="profileFullName">-</h2>
+                        <p id="profileEmail">-</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="stat-value" id="profileCitiesCount">0</div>
+                                <div class="stat-name">Şəhər</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="stat-value" id="profileAlertsCount">0</div>
+                                <div class="stat-name">Xəbərdarlıq</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content modal-auth">
+            <span class="close-modal">&times;</span>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <div class="auth-header">
+                    <i class="fas fa-lock"></i>
+                    <h2>Daxil Ol</h2>
+                </div>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> İstifadəçi Adı</label>
+                        <input type="text" id="loginUsername" placeholder="İstifadəçi adınızı daxil edin" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Şifrə</label>
+                        <input type="password" id="loginPassword" placeholder="Şifrənizi daxil edin" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Daxil Ol
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    Hesabınız yoxdur? <a href="#" class="switch-link" data-target="register">Qeydiyyat</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form">
+                <div class="auth-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Qeydiyyat</h2>
+                </div>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Tam Ad</label>
+                        <input type="text" id="registerFullName" placeholder="Ad Soyad" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-at"></i> Email</label>
+                        <input type="email" id="registerEmail" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> İstifadəçi Adı</label>
+                        <input type="text" id="registerUsername" placeholder="istifadeci_adi" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Şifrə</label>
+                        <input type="password" id="registerPassword" placeholder="Minimum 6 simvol" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Qeydiyyatdan Keç
+                    </button>
+                </form>
+                <div class="auth-switch">
+                    Hesabınız var? <a href="#" class="switch-link" data-target="login">Daxil Ol</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> Xəbərdarlıq Qaydası Yarat</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="alertForm">
+                <div class="form-group">
+                    <label><i class="fas fa-city"></i> Şəhər (saxlanmış şəhərlərdən)</label>
+                    <select id="alertCity" required>
+                        <option value="">Yüklənir...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Şərt Növü</label>
+                    <select id="alertCondition" required>
+                        <option value="TEMPERATURE_ABOVE">Temperatura Yuxarı</option>
+                        <option value="TEMPERATURE_BELOW">Temperatura Aşağı</option>
+                        <option value="HUMIDITY_ABOVE">Rütubət Yuxarı</option>
+                        <option value="HUMIDITY_BELOW">Rütubət Aşağı</option>
+                        <option value="WIND_SPEED_ABOVE">Külək Sürəti Yuxarı</option>
+                        <option value="RAIN_DETECTED">Yağış Aşkarlandı</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Həddi Dəyər</label>
+                    <input type="number" id="alertThreshold" step="0.1" placeholder="25.0" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="alertActive" checked>
+                        Aktiv
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Saxla
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Weather App</h3>
+                    <p>Enterprise səviyyəli hava proqnozu platforması</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Linklər</h4>
+                    <ul>
+                        <li><a href="#home">Ana Səhifə</a></li>
+                        <li><a href="#weather">Hava</a></li>
+                        <li><a href="#about">Haqqımızda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>API Docs</h4>
+                    <ul>
+                        <li><a href="http://localhost:8761" target="_blank">Eureka</a></li>
+                        <li><a href="http://localhost:8082/swagger-ui.html" target="_blank">Swagger</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Əlaqə</h4>
+                    <p><i class="fas fa-envelope"></i> info@weatherapp.az</p>
+                    <p><i class="fas fa-phone"></i> +994 XX XXX XX XX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Weather App - Ayxan Aliyev | Java Microservices Final Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -45,3 +45,10 @@ docker-volumes/
 ### Logs ###
 *.log
 logs/
+
+### Test / helper scripts (local only) ###
+quick-test.ps1
+test-data.ps1
+test-weather-api.ps1
+TEST-INSTRUCTIONS.md
+GET-API-KEY.md
